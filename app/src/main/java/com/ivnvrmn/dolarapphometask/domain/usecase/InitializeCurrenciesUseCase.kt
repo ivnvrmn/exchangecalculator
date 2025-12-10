@@ -12,9 +12,6 @@ class InitializeCurrenciesUseCase @Inject constructor(
 ) {
 
     suspend operator fun invoke() = withContext(ioDispatcher) {
-        val selected = currencyRepository.getSelectedCurrenciesOnce()
-        if (selected.isNotEmpty()) return@withContext
-
         currencyRepository.syncAvailableCurrencies()
 
         val all = currencyRepository.getAllCurrenciesOnce()

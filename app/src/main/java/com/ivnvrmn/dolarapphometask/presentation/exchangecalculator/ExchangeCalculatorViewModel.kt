@@ -39,8 +39,7 @@ class ExchangeCalculatorViewModel @Inject constructor(
                 val hadLocalDataBefore = _state.value.hasLocalData
                 handleCurrenciesUpdate(currencies)
 
-                val hasLocalDataNow = _state.value.hasLocalData
-                if (!hadLocalDataBefore && hasLocalDataNow) {
+                if (!hadLocalDataBefore) {
                     loadInitialData(hadLocalData = true)
                 }
             }
